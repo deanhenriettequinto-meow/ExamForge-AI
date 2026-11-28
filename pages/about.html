@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ExamForge AI - Dashboard</title>
+    <title>ExamForge AI - About &amp; Support</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,7 +20,7 @@
         </div>
 
         <nav class="nav-list" id="navList">
-          <a class="nav-btn active" data-tab="dashboard" href="dashboard.html" target="_top">Dashboard</a>
+          <a class="nav-btn" data-tab="dashboard" href="dashboard.html" target="_top">Dashboard</a>
           <a class="nav-btn" data-tab="generate" href="generate.html" target="_top">Generate Studio</a>
           <a class="nav-btn" data-tab="bank" href="bank.html" target="_top">
             Question Bank <span class="mono-count" id="navBankCount">0</span>
@@ -28,7 +28,7 @@
           <a class="nav-btn" data-tab="tos" href="tos.html" target="_top">TOS Builder</a>
           <a class="nav-btn" data-tab="simulator" href="simulator.html" target="_top">Exam Simulator</a>
           <a class="nav-btn" data-tab="assistant" href="assistant.html" target="_top">AI Voice &amp; Chat</a>
-          <a class="nav-btn" data-tab="about" href="about.html" target="_top">About &amp; Support</a>
+          <a class="nav-btn active" data-tab="about" href="about.html" target="_top">About &amp; Support</a>
           <a class="nav-btn" data-tab="login" href="login.html" target="_top">Sign In</a>
         </nav>
 
@@ -53,7 +53,7 @@
           <div class="breadcrumb">
             <span class="muted">CS 301</span>
             <span class="muted">/</span>
-            <h1 id="pageTitle">Dashboard</h1>
+            <h1 id="pageTitle">About &amp; Support</h1>
           </div>
           <div class="topbar-actions">
             <button type="button" id="themeToggleBtn" class="btn-outline-sm">Dark Mode</button>
@@ -62,79 +62,59 @@
         </header>
 
         <main class="content">
-          <section id="tab-dashboard" class="tab-panel active">
-            <div class="hero-banner">
+          <section id="tab-about" class="tab-panel active">
+            <div class="about-hero">
               <div>
-                <h2 id="heroExamTitle">Midterm Examination — Data Structures &amp; Algorithms</h2>
-                <p id="heroExamMeta">CS 301 · Fall 2026 · 60 min · Standard Educator Plan</p>
+                <span class="about-eyebrow">BUILT FOR EDUCATORS</span>
+                <h2>Better assessments, with less busywork.</h2>
+                <p>
+                  ExamForge AI helps instructors build aligned examinations, organize question banks,
+                  audit Bloom&apos;s Taxonomy coverage, and prepare students for testing.
+                </p>
               </div>
-              <div class="hero-actions">
-                <button type="button" class="btn-glass" data-jump="simulator">Test-Drive Exam</button>
-                <button type="button" class="btn-white" id="heroProBtn">Upgrade to Pro</button>
+              <div class="about-stat">
+                <strong>One</strong>
+                <span>workspace for every exam stage</span>
               </div>
             </div>
 
-            <div class="kpi-grid">
-              <article class="kpi-card kpi-blue">
-                <div class="kpi-accent"></div>
-                <div class="kpi-body">
-                  <div class="kpi-label">Question Bank Repository</div>
-                  <div class="kpi-row">
-                    <span class="kpi-value" id="kpiTotal">0</span>
-                    <span class="kpi-sub" id="kpiApproved">0 approved</span>
-                  </div>
-                </div>
+            <div class="feature-grid">
+              <article class="feature-card">
+                <span class="feature-number">01</span>
+                <h3>AI Question Studio</h3>
+                <p>Create curriculum-aligned questions with configurable type, difficulty, and cognitive level.</p>
               </article>
-              <article class="kpi-card kpi-indigo">
-                <div class="kpi-accent"></div>
-                <div class="kpi-body">
-                  <div class="kpi-label">Total Exam Points</div>
-                  <div class="kpi-row">
-                    <span class="kpi-value" id="kpiPoints">0</span>
-                    <span class="kpi-sub" id="kpiCountLabel">0 items</span>
-                  </div>
-                </div>
+              <article class="feature-card">
+                <span class="feature-number">02</span>
+                <h3>Validated Question Bank</h3>
+                <p>Search, edit, duplicate-check, and validate distractors before an exam goes live.</p>
               </article>
-              <article class="kpi-card kpi-teal">
-                <div class="kpi-accent"></div>
-                <div class="kpi-body">
-                  <div class="kpi-label">Higher-Order Share</div>
-                  <div class="kpi-row">
-                    <span class="kpi-value" id="kpiHigherOrder">0%</span>
-                    <span class="kpi-sub">Apply / Analyze / Eval</span>
-                  </div>
-                </div>
+              <article class="feature-card">
+                <span class="feature-number">03</span>
+                <h3>Table of Specifications</h3>
+                <p>Match instructional time and learning objectives to measurable examination points.</p>
               </article>
-              <article class="kpi-card kpi-amber">
-                <div class="kpi-accent"></div>
-                <div class="kpi-body">
-                  <div class="kpi-label">Validated Items</div>
-                  <div class="kpi-row">
-                    <span class="kpi-value" id="kpiValidated">0</span>
-                    <span class="kpi-sub">Clarity &amp; Distractor Check</span>
-                  </div>
-                </div>
+              <article class="feature-card">
+                <span class="feature-number">04</span>
+                <h3>Exam Simulation</h3>
+                <p>Preview Form A or a shuffled Form B, then score answers before distributing it.</p>
               </article>
             </div>
 
-            <div class="two-col">
-              <section class="card">
-                <div class="card-header">
-                  <h3>Bloom&apos;s Taxonomy Balance</h3>
-                  <span class="muted-sm">Click a level to filter bank</span>
-                </div>
-                <div class="blooms-layout">
-                  <svg viewBox="0 0 180 180" class="donut-svg" id="bloomsChart"></svg>
-                  <div id="bloomsLegend" class="blooms-legend"></div>
-                </div>
-              </section>
-              <section class="card">
-                <div class="card-header">
-                  <h3>Difficulty Calibration</h3>
-                  <span class="muted-sm">Easy · Medium · Hard</span>
-                </div>
-                <div id="difficultyBars" class="bars-stack"></div>
-              </section>
+            <div class="support-grid">
+              <article class="card support-card">
+                <h3>Need help?</h3>
+                <p class="muted-sm">Start with a topic, select a question type and Bloom&apos;s level, then save generated items to the bank.</p>
+                <button type="button" class="btn-gradient" data-jump="generate">Open Generate Studio</button>
+              </article>
+              <article class="card support-card">
+                <h3>Privacy</h3>
+                <p class="muted-sm">This demo stores workspace data in your browser. Do not enter confidential student or personal information.</p>
+              </article>
+              <article class="card support-card">
+                <h3>Version</h3>
+                <p class="muted-sm">ExamForge AI 2.0 · Local teaching workspace</p>
+              </article>
             </div>
           </section>
         </main>
@@ -194,9 +174,8 @@
 
     <div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>
 
-    <script src="../pages of js/shared.js"></script>
-    <script src="../pages of js/account.js"></script>
-    <script src="../pages of js/dashboard.js"></script>
-    <script src="../pages of js/standalone-page.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="../js/account.js"></script>
+    <script src="../js/standalone-page.js"></script>
   </body>
 </html>

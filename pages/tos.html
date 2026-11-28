@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ExamForge AI - Question Bank</title>
+    <title>ExamForge AI - TOS Builder</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -22,10 +22,10 @@
         <nav class="nav-list" id="navList">
           <a class="nav-btn" data-tab="dashboard" href="dashboard.html" target="_top">Dashboard</a>
           <a class="nav-btn" data-tab="generate" href="generate.html" target="_top">Generate Studio</a>
-          <a class="nav-btn active" data-tab="bank" href="bank.html" target="_top">
+          <a class="nav-btn" data-tab="bank" href="bank.html" target="_top">
             Question Bank <span class="mono-count" id="navBankCount">0</span>
           </a>
-          <a class="nav-btn" data-tab="tos" href="tos.html" target="_top">TOS Builder</a>
+          <a class="nav-btn active" data-tab="tos" href="tos.html" target="_top">TOS Builder</a>
           <a class="nav-btn" data-tab="simulator" href="simulator.html" target="_top">Exam Simulator</a>
           <a class="nav-btn" data-tab="assistant" href="assistant.html" target="_top">AI Voice &amp; Chat</a>
           <a class="nav-btn" data-tab="about" href="about.html" target="_top">About &amp; Support</a>
@@ -53,7 +53,7 @@
           <div class="breadcrumb">
             <span class="muted">CS 301</span>
             <span class="muted">/</span>
-            <h1 id="pageTitle">Question Bank</h1>
+            <h1 id="pageTitle">TOS Builder</h1>
           </div>
           <div class="topbar-actions">
             <button type="button" id="themeToggleBtn" class="btn-outline-sm">Dark Mode</button>
@@ -62,63 +62,34 @@
         </header>
 
         <main class="content">
-          <section id="tab-bank" class="tab-panel active">
+          <section id="tab-tos" class="tab-panel active">
             <div class="card">
               <div class="card-header">
-                <h3>Question Bank &amp; Validation</h3>
-                <div class="filter-row">
-                  <input type="search" id="bankSearch" placeholder="Search stem or topic..." />
-                  <select id="bankBloomsFilter">
-                    <option value="All">All Bloom&apos;s</option>
-                    <option value="Remember">Remember</option>
-                    <option value="Understand">Understand</option>
-                    <option value="Apply">Apply</option>
-                    <option value="Analyze">Analyze</option>
-                    <option value="Evaluate">Evaluate</option>
-                    <option value="Create">Create</option>
-                  </select>
-                  <button type="button" id="editPaperBtn" class="btn-outline-sm">Edit Paper</button>
-                  <label class="sr-only" for="exportFormat">Export format</label>
-                  <select id="exportFormat" aria-label="Export format">
-                    <option value="doc">Word document (.doc)</option>
-                    <option value="pdf">PDF</option>
-                    <option value="txt">Text file (.txt)</option>
-                  </select>
-                  <button type="button" id="exportPaperBtn" class="btn-gradient">Export</button>
-                </div>
+                <h3>Table of Specifications (TOS) Matrix</h3>
+                <button type="button" id="addTosRowBtn" class="btn-gradient">+ Add Topic Row</button>
               </div>
-              <p id="paperSettingsSummary" class="paper-summary muted-sm"></p>
-              <div id="bankList" class="question-stack"></div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Topic</th>
+                      <th>Objective</th>
+                      <th class="num">Hours</th>
+                      <th class="num">Rem</th>
+                      <th class="num">Und</th>
+                      <th class="num">App</th>
+                      <th class="num">Ana</th>
+                      <th class="num">Eval</th>
+                      <th class="num">Cre</th>
+                      <th class="num">Total Pts</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tosTableBody"></tbody>
+                </table>
+              </div>
             </div>
           </section>
         </main>
-      </div>
-    </div>
-
-    <div id="editModal" class="modal-backdrop hidden">
-      <div class="modal-card">
-        <div class="modal-header">
-          <h3>Edit Question</h3>
-          <button type="button" id="closeEditModalBtn" class="btn-outline-sm">Close</button>
-        </div>
-        <form id="editForm" class="form-stack">
-          <input type="hidden" id="editQuestionId" />
-          <label class="field">
-            <span>Question Stem</span>
-            <textarea id="editStem" rows="3" required></textarea>
-          </label>
-          <label class="field">
-            <span>Correct Answer</span>
-            <input type="text" id="editAnswer" required />
-          </label>
-          <label class="field">
-            <span>Explanation</span>
-            <textarea id="editExplanation" rows="2"></textarea>
-          </label>
-          <div class="modal-actions">
-            <button type="submit" class="btn-gradient">Save Changes</button>
-          </div>
-        </form>
       </div>
     </div>
 
@@ -173,47 +144,11 @@
       </div>
     </div>
 
-    <div id="paperModal" class="modal-backdrop hidden">
-      <div class="modal-card paper-modal-card">
-        <div class="modal-header">
-          <h3>Edit Exam Paper</h3>
-          <button type="button" id="closePaperModalBtn" class="btn-outline-sm">Close</button>
-        </div>
-        <form id="paperForm" class="form-stack">
-          <label class="field">
-            <span>School / Institution</span>
-            <input type="text" id="paperSchoolName" maxlength="120" placeholder="Your school name" />
-          </label>
-          <label class="field">
-            <span>Exam Title</span>
-            <input type="text" id="paperTitle" maxlength="160" placeholder="Midterm Examination" />
-          </label>
-          <label class="field">
-            <span>Course / Class</span>
-            <input type="text" id="paperCourse" maxlength="120" placeholder="Course name and section" />
-          </label>
-          <label class="field">
-            <span>Instructions</span>
-            <textarea id="paperInstructions" rows="3" maxlength="1000" placeholder="Write exam instructions for students"></textarea>
-          </label>
-          <label class="field">
-            <span>School Logo (image, up to 1 MB)</span>
-            <input type="file" id="paperLogo" accept="image/png,image/jpeg,image/gif,image/webp" />
-          </label>
-          <div class="paper-logo-preview-wrap">
-            <img id="paperLogoPreview" class="paper-logo-preview hidden" alt="School logo preview" />
-            <button type="button" id="removePaperLogoBtn" class="btn-outline-sm hidden">Remove Logo</button>
-          </div>
-          <button type="submit" class="btn-gradient full-width">Save Paper Settings</button>
-        </form>
-      </div>
-    </div>
-
     <div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>
 
-    <script src="../pages of js/shared.js"></script>
-    <script src="../pages of js/bank.js"></script>
-    <script src="../pages of js/account.js"></script>
-    <script src="../pages of js/standalone-page.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="../js/tos.js"></script>
+    <script src="../js/account.js"></script>
+    <script src="../js/standalone-page.js"></script>
   </body>
 </html>

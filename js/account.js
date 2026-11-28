@@ -40,7 +40,10 @@ document.getElementById('openAuthBtn').addEventListener('click', () => {
     showToast('Signed out of ExamForge AI.');
     return;
   }
-  window.top.location.href = new URL('login.html', window.location.href).href;
+  window.top.location.href = new URL(
+    window.location.pathname.includes('/pages/') ? 'login.html' : 'pages/login.html',
+    window.location.href
+  ).href;
 });
 document.getElementById('closeAuthModalBtn').addEventListener('click', () => document.getElementById('authModal').classList.add('hidden'));
 document.getElementById('authForm').addEventListener('submit', (e) => {
