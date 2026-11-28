@@ -27,17 +27,25 @@ document.querySelectorAll('.auth-tab').forEach((tab) => {
 function updateAccountUI() {
   document.getElementById('accountName').textContent = appState.user.name;
   document.getElementById('accountRole').textContent = appState.user.role;
-  document.getElementById('openAuthBtn').textContent = appState.user.signedIn ? 'Sign Out' : 'Sign In';
+  document.getElementById('openAuthBtn').textContent = appState.user.signedIn ? 'Log Out' : 'Sign In';
+  const navAuthBtn = document.getElementById('navAuthBtn');
+  if (navAuthBtn) {
+    navAuthBtn.textContent = appState.user.signedIn ? 'Log Out' : 'Sign In';
+  }
+}
+
+function signOut() {
+  appState.user.signedIn = false;
+  sessionStorage.removeItem('examforge-session-active');
+  updateAccountUI();
+  saveState();
+  window.dispatchEvent(new Event('examforge-auth-change'));
+  showToast('Logged out of ExamForge AI.');
 }
 
 document.getElementById('openAuthBtn').addEventListener('click', () => {
   if (appState.user.signedIn) {
-    appState.user.signedIn = false;
-    sessionStorage.removeItem('examforge-session-active');
-    updateAccountUI();
-    saveState();
-    window.dispatchEvent(new Event('examforge-auth-change'));
-    showToast('Signed out of ExamForge AI.');
+    signOut();
     return;
   }
   window.top.location.href = new URL(
@@ -45,6 +53,16 @@ document.getElementById('openAuthBtn').addEventListener('click', () => {
     window.location.href
   ).href;
 });
+
+const navAuthBtn = document.getElementById('navAuthBtn');
+if (navAuthBtn) {
+  navAuthBtn.addEventListener('click', (event) => {
+    if (appState.user.signedIn) {
+      event.preventDefault();
+      signOut();
+    }
+  });
+}
 document.getElementById('closeAuthModalBtn').addEventListener('click', () => document.getElementById('authModal').classList.add('hidden'));
 document.getElementById('authForm').addEventListener('submit', (e) => {
   e.preventDefault();
