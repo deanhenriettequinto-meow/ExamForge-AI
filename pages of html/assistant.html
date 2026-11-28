@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExamForge AI - AI Voice &amp; Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar no-print" id="sidebar">
+        <div class="brand-bar">
+          <span class="brand-wordmark">ExamForge AI</span>
+        </div>
+
+        <nav class="nav-list" id="navList">
+          <a class="nav-btn" data-tab="dashboard" href="dashboard.html" target="_top">Dashboard</a>
+          <a class="nav-btn" data-tab="generate" href="generate.html" target="_top">Generate Studio</a>
+          <a class="nav-btn" data-tab="bank" href="bank.html" target="_top">
+            Question Bank <span class="mono-count" id="navBankCount">0</span>
+          </a>
+          <a class="nav-btn" data-tab="tos" href="tos.html" target="_top">TOS Builder</a>
+          <a class="nav-btn" data-tab="simulator" href="simulator.html" target="_top">Exam Simulator</a>
+          <a class="nav-btn active" data-tab="assistant" href="assistant.html" target="_top">AI Voice &amp; Chat</a>
+          <a class="nav-btn" data-tab="about" href="about.html" target="_top">About &amp; Support</a>
+          <a class="nav-btn" data-tab="login" href="login.html" target="_top">Sign In</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button type="button" id="openProBtn" class="pro-banner-btn">
+            <span id="proStatusLabel">Upgrade to Pro</span>
+            <span id="proTierBadge">Free</span>
+          </button>
+          <div class="account-row">
+            <div>
+              <div id="accountName" class="account-name">Faculty Educator</div>
+              <div id="accountRole" class="account-role">Lead Instructor</div>
+            </div>
+            <button type="button" id="openAuthBtn" class="btn-outline-sm">Sign In</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar no-print">
+          <button type="button" id="menuToggleBtn" class="btn-outline-sm menu-toggle" aria-label="Toggle navigation">Menu</button>
+          <div class="breadcrumb">
+            <span class="muted">CS 301</span>
+            <span class="muted">/</span>
+            <h1 id="pageTitle">AI Voice &amp; Chat</h1>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" id="themeToggleBtn" class="btn-outline-sm">Dark Mode</button>
+            <button type="button" id="quickNewBtn" class="btn-gradient">+ New Questions</button>
+          </div>
+        </header>
+
+        <main class="content">
+          <section id="tab-assistant" class="tab-panel active">
+            <div class="two-col">
+              <div class="card form-stack">
+                <h3>AI Teaching Assistant</h3>
+                <label class="field">
+                  <span>Task Mode</span>
+                  <select id="chatModeSelect">
+                    <option value="deep-reasoning">Deep Reasoning (XHIGH)</option>
+                    <option value="complex-interactive">Complex Interactive (HIGH)</option>
+                    <option value="general" selected>General Advisor (MEDIUM)</option>
+                    <option value="fast">Fast Low-Latency (gemini-3.1-flash-lite)</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>System Instruction</span>
+                  <textarea id="chatSystemInput" rows="3">You are ExamForge AI, a senior university pedagogical designer and psychometric auditor.</textarea>
+                </label>
+
+                <div class="divider"></div>
+                <h3>Voice &amp; Lecture Recording</h3>
+                <div class="filter-row">
+                  <button type="button" id="voiceConnectBtn" class="btn-gradient">Start Live Voice</button>
+                  <button type="button" id="recordAudioBtn" class="btn-outline-sm">Record Lecture Audio</button>
+                </div>
+                <p id="voiceStatusText" class="muted-sm" role="status" aria-live="polite">Voice is off. Start live voice to speak a prompt and hear the reply.</p>
+              </div>
+
+              <div class="card chat-card">
+                <div class="chat-header">
+                  <div>
+                    <h3>Chat</h3>
+                    <p id="chatConnectionStatus" class="muted-sm" role="status" aria-live="polite">Local coaching is ready. A server is needed for live Gemini responses.</p>
+                  </div>
+                </div>
+                <div id="chatMessages" class="chat-messages">
+                  <div class="chat-bubble model">Hi! Ask me about Bloom’s alignment, question quality, distractors, rubrics, or exam design.</div>
+                </div>
+                <form id="chatForm" class="chat-composer">
+                  <input type="text" id="chatInput" aria-label="Message the teaching assistant" placeholder="Ask about Bloom alignment, distractors, or rubrics..." required />
+                  <button type="submit" id="chatSubmit" class="btn-gradient">Send</button>
+                </form>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="authModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="authModalTitle">Faculty Sign In</h3>
+          <button type="button" id="closeAuthModalBtn" class="btn-outline-sm">Close</button>
+        </div>
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-mode="signin" role="tab">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-mode="signup" role="tab">Create Account</button>
+        </div>
+        <form id="authForm" class="form-stack">
+          <label class="field">
+            <span>Full Name</span>
+            <input type="text" id="authNameInput" placeholder="Dr. Elena Vance" autocomplete="name" required />
+          </label>
+          <label class="field">
+            <span>Email Address</span>
+            <input type="email" id="authEmailInput" placeholder="educator@school.edu" autocomplete="email" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" id="authPasswordInput" minlength="6" placeholder="At least 6 characters" autocomplete="current-password" required />
+          </label>
+          <label class="field">
+            <span>Academic Role</span>
+            <select id="authRoleInput">
+              <option value="Lead Instructor">Lead Instructor</option>
+              <option value="Department Head">Department Head</option>
+              <option value="Teaching Assistant">Teaching Assistant</option>
+            </select>
+          </label>
+          <button type="submit" class="btn-gradient full-width">Continue to Studio</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="proModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="gradient-text">ExamForge Pro</h3>
+          <button type="button" id="closeProModalBtn" class="btn-outline-sm">Close</button>
+        </div>
+        <p class="muted-sm">
+          Unlock XHIGH Reasoning, Cognitive Bloom&apos;s Re-Leveler, AI Student Stress-Tester, and Form B/C Isomorphic Versioning.
+        </p>
+        <div class="modal-actions">
+          <button type="button" id="activateProBtn" class="btn-gradient full-width">Activate ExamForge Pro</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>
+
+    <script src="../pages of js/shared.js"></script>
+    <script src="../pages of js/assistant.js"></script>
+    <script src="../pages of js/account.js"></script>
+    <script src="../pages of js/standalone-page.js"></script>
+  </body>
+</html>

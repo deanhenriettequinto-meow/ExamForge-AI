@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExamForge AI - Generate Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar no-print" id="sidebar">
+        <div class="brand-bar">
+          <span class="brand-wordmark">ExamForge AI</span>
+        </div>
+
+        <nav class="nav-list" id="navList">
+          <a class="nav-btn" data-tab="dashboard" href="dashboard.html" target="_top">Dashboard</a>
+          <a class="nav-btn active" data-tab="generate" href="generate.html" target="_top">Generate Studio</a>
+          <a class="nav-btn" data-tab="bank" href="bank.html" target="_top">
+            Question Bank <span class="mono-count" id="navBankCount">0</span>
+          </a>
+          <a class="nav-btn" data-tab="tos" href="tos.html" target="_top">TOS Builder</a>
+          <a class="nav-btn" data-tab="simulator" href="simulator.html" target="_top">Exam Simulator</a>
+          <a class="nav-btn" data-tab="assistant" href="assistant.html" target="_top">AI Voice &amp; Chat</a>
+          <a class="nav-btn" data-tab="about" href="about.html" target="_top">About &amp; Support</a>
+          <a class="nav-btn" data-tab="login" href="login.html" target="_top">Sign In</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button type="button" id="openProBtn" class="pro-banner-btn">
+            <span id="proStatusLabel">Upgrade to Pro</span>
+            <span id="proTierBadge">Free</span>
+          </button>
+          <div class="account-row">
+            <div>
+              <div id="accountName" class="account-name">Faculty Educator</div>
+              <div id="accountRole" class="account-role">Lead Instructor</div>
+            </div>
+            <button type="button" id="openAuthBtn" class="btn-outline-sm">Sign In</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar no-print">
+          <button type="button" id="menuToggleBtn" class="btn-outline-sm menu-toggle" aria-label="Toggle navigation">Menu</button>
+          <div class="breadcrumb">
+            <span class="muted">CS 301</span>
+            <span class="muted">/</span>
+            <h1 id="pageTitle">Generate Studio</h1>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" id="themeToggleBtn" class="btn-outline-sm">Dark Mode</button>
+            <button type="button" id="quickNewBtn" class="btn-gradient">+ New Questions</button>
+          </div>
+        </header>
+
+        <main class="content">
+          <section id="tab-generate" class="tab-panel active">
+            <div class="two-col">
+              <form id="generateForm" class="card form-stack">
+                <h3>Examination Prompt &amp; Alignment</h3>
+                <label class="field">
+                  <span>Upload source material (PDF or PowerPoint)</span>
+                  <input
+                    type="file"
+                    id="sourceDocument"
+                    accept=".pdf,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                  />
+                </label>
+                <p id="sourceDocumentStatus" class="muted-sm" role="status" aria-live="polite">
+                  Use a text-based PDF or PowerPoint (.pptx; legacy .ppt is not supported). First use needs internet to load a reader. Your file stays in the browser; extracted text goes to the app only when you generate.
+                </p>
+                <details id="sourcePreview" class="source-preview hidden">
+                  <summary>Preview extracted text</summary>
+                  <pre id="sourcePreviewText"></pre>
+                </details>
+
+                <div class="grid-2">
+                  <label class="field">
+                    <span>Subject / Course</span>
+                    <input type="text" id="genSubject" value="CS 301 · Data Structures" required />
+                  </label>
+                  <label class="field">
+                    <span>Topic</span>
+                    <input type="text" id="genTopic" value="Balanced Search Trees &amp; Graphs" required />
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span>Learning Objectives</span>
+                  <textarea id="genObjectives" rows="3" required>Compare AVL and Red-Black rotations; trace Dijkstra shortest paths.</textarea>
+                </label>
+
+                <div class="grid-3">
+                  <label class="field">
+                    <span>Question Type</span>
+                    <select id="genType">
+                      <option value="Multiple Choice">Multiple Choice</option>
+                      <option value="True or False">True or False</option>
+                      <option value="Identification">Identification</option>
+                      <option value="Essay">Essay</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Difficulty</span>
+                    <select id="genDifficulty">
+                      <option value="Easy">Easy</option>
+                      <option value="Medium" selected>Medium</option>
+                      <option value="Hard">Hard</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Bloom&apos;s Target</span>
+                    <select id="genBlooms">
+                      <option value="Remember">Remember</option>
+                      <option value="Understand">Understand</option>
+                      <option value="Apply" selected>Apply</option>
+                      <option value="Analyze">Analyze</option>
+                      <option value="Evaluate">Evaluate</option>
+                      <option value="Create">Create</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span>Count</span>
+                  <input type="number" id="genCount" min="1" max="10" value="3" />
+                </label>
+                <div class="generation-credit-notice">
+                  <p id="generationCreditStatus" class="muted-sm" role="status" aria-live="polite"></p>
+                  <a id="generationCreditLink" href="login.html?returnTo=generate">Sign in or create an account for unlimited generation</a>
+                </div>
+                <button type="submit" class="btn-gradient full-width" id="generateSubmitBtn">
+                  Generate Questions
+                </button>
+              </form>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3>Staged Output</h3>
+                  <button type="button" id="saveAllStagedBtn" class="btn-outline-sm">Save All to Bank</button>
+                </div>
+                <div id="stagedList" class="question-stack"></div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="authModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="authModalTitle">Faculty Sign In</h3>
+          <button type="button" id="closeAuthModalBtn" class="btn-outline-sm">Close</button>
+        </div>
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-mode="signin" role="tab">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-mode="signup" role="tab">Create Account</button>
+        </div>
+        <form id="authForm" class="form-stack">
+          <label class="field">
+            <span>Full Name</span>
+            <input type="text" id="authNameInput" placeholder="Dr. Elena Vance" autocomplete="name" required />
+          </label>
+          <label class="field">
+            <span>Email Address</span>
+            <input type="email" id="authEmailInput" placeholder="educator@school.edu" autocomplete="email" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" id="authPasswordInput" minlength="6" placeholder="At least 6 characters" autocomplete="current-password" required />
+          </label>
+          <label class="field">
+            <span>Academic Role</span>
+            <select id="authRoleInput">
+              <option value="Lead Instructor">Lead Instructor</option>
+              <option value="Department Head">Department Head</option>
+              <option value="Teaching Assistant">Teaching Assistant</option>
+            </select>
+          </label>
+          <button type="submit" class="btn-gradient full-width">Continue to Studio</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="proModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="gradient-text">ExamForge Pro</h3>
+          <button type="button" id="closeProModalBtn" class="btn-outline-sm">Close</button>
+        </div>
+        <p class="muted-sm">
+          Unlock XHIGH Reasoning, Cognitive Bloom&apos;s Re-Leveler, AI Student Stress-Tester, and Form B/C Isomorphic Versioning.
+        </p>
+        <div class="modal-actions">
+          <button type="button" id="activateProBtn" class="btn-gradient full-width">Activate ExamForge Pro</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>
+
+    <script src="../pages of js/shared.js"></script>
+    <script src="../pages of js/generate.js"></script>
+    <script src="../pages of js/account.js"></script>
+    <script src="../pages of js/standalone-page.js"></script>
+  </body>
+</html>

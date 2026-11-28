@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExamForge AI - Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main class="login-shell">
+      <a class="login-brand" href="dashboard.html" aria-label="Return to ExamForge AI dashboard">
+        <span class="login-brand-mark" aria-hidden="true">EF</span>
+        <span class="brand-wordmark">ExamForge AI</span>
+      </a>
+
+      <div class="login-layout">
+        <aside class="login-promo" aria-labelledby="promoTitle">
+          <div class="promo-orbit promo-orbit-one" aria-hidden="true"></div>
+          <div class="promo-orbit promo-orbit-two" aria-hidden="true"></div>
+          <div class="promo-content">
+            <p class="promo-eyebrow"><span class="live-dot"></span> Your teaching workspace, upgraded</p>
+            <h1 id="promoTitle">Make exam prep feel <span>effortless.</span></h1>
+            <p class="promo-copy">Build better assessments, organize your question bank, and get back to what matters: teaching.</p>
+
+            <div class="promo-preview" aria-hidden="true">
+              <div class="preview-topline">
+                <span class="preview-window-dots"><i></i><i></i><i></i></span>
+                <span class="preview-label">YOUR WORKSPACE</span>
+                <span class="preview-live"><i></i> LIVE</span>
+              </div>
+              <div class="preview-title">Assessment overview</div>
+              <div class="preview-stats">
+                <div><span>Question bank</span><strong>128 <small>items</small></strong></div>
+                <div><span>Ready to review</span><strong>12 <small>new</small></strong></div>
+              </div>
+              <div class="preview-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="preview-foot"><span class="preview-avatar">EF</span><span>Everything in one place</span><span class="preview-check">✓</span></div>
+            </div>
+
+            <div class="promo-points">
+              <span><b>✓</b> Create and organize exams</span>
+              <span><b>✓</b> Keep your teaching tools together</span>
+            </div>
+            <button type="button" class="promo-cta" id="promoSignup">Create your free account <span aria-hidden="true">→</span></button>
+            <p class="promo-footnote">500 free guest credits · Create an account for unlimited generation</p>
+          </div>
+        </aside>
+
+        <section class="login-card" aria-labelledby="loginTitle">
+          <div class="login-card-top">
+            <span class="login-status"><i class="live-dot"></i> WORKSPACE READY</span>
+            <span class="login-icon" aria-hidden="true">EF</span>
+          </div>
+          <div class="login-heading">
+            <h2 id="loginTitle">Welcome back</h2>
+            <p class="muted-sm" id="loginSubtitle">Sign in to continue to your exam workspace.</p>
+          </div>
+
+          <div class="auth-tabs" role="tablist" aria-label="Account options">
+            <button type="button" class="auth-tab active" id="signinTab" role="tab" aria-selected="true">Sign In</button>
+            <button type="button" class="auth-tab" id="signupTab" role="tab" aria-selected="false">Create Account</button>
+          </div>
+
+          <form id="loginForm" class="form-stack">
+            <label class="field signup-only hidden">
+              <span>Full Name</span>
+              <input type="text" id="loginName" maxlength="80" placeholder="Jordan Lee" autocomplete="name" />
+            </label>
+
+            <label class="field signup-only hidden">
+              <span>Academic Role</span>
+              <select id="loginRole">
+                <option value="Lead Instructor">Lead Instructor</option>
+                <option value="Department Head">Department Head</option>
+                <option value="Teaching Assistant">Teaching Assistant</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Email Address</span>
+              <input type="email" id="loginEmail" maxlength="254" placeholder="you@school.edu" autocomplete="email" required />
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <span class="password-control">
+                <input type="password" id="loginPassword" minlength="6" maxlength="128" placeholder="At least 6 characters" autocomplete="current-password" required />
+                <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password" aria-pressed="false">Show</button>
+              </span>
+            </label>
+
+            <label class="field signup-only hidden">
+              <span>Confirm Password</span>
+              <input type="password" id="loginPasswordConfirm" minlength="6" maxlength="128" placeholder="Enter your password again" autocomplete="new-password" />
+            </label>
+
+            <div class="password-strength signup-only hidden" id="passwordStrength" aria-live="polite">
+              <span class="strength-track"><i id="strengthFill"></i></span>
+              <span id="strengthLabel">Use at least 6 characters</span>
+            </div>
+
+            <label class="login-check">
+              <input type="checkbox" id="rememberLogin" checked />
+              <span>Remember me on this device</span>
+            </label>
+
+            <button type="submit" class="btn-gradient full-width login-submit" id="loginSubmit">Sign In <span aria-hidden="true">→</span></button>
+            <button type="button" class="login-secondary" id="backBtn">Back to Dashboard</button>
+          </form>
+
+          <p id="loginMessage" class="login-message muted-sm" role="status" aria-live="polite"></p>
+          <p class="login-demo-note">Demo accounts stay in this browser; passwords are hashed locally and are never sent to a server. This is not server authentication. Do not reuse a password from another account.</p>
+        </section>
+      </div>
+    </main>
+
+    <script src="../pages of js/login.js"></script>
+  </body>
+</html>
