@@ -81,15 +81,30 @@ async function requestGeminiReply(message, taskMode, systemInstruction, replyBub
    method: 'POST',
    headers: { 'Content-Type': 'application/json' },
    body: JSON.stringify({
-     model: taskMode === 'fast' ? 'gemini-3.1-flash-lite' : 'gemini-4-hydrogen',
      taskMode,
      systemInstruction,
-     history: appState.chatHistory,
+     history: appState.chatHistory.slice(-20),
      message,
-     includeExamContext: true,
+     examContext: {
+       questions: appState.questions.slice(0, 20).map((question) => ({
+         type: question.type,
+         stem: question.stem,
+         options: question.options,
+         correctAnswer: question.correctAnswer,
+         explanation: question.explanation,
+         difficulty: question.difficulty,
+         bloomsLevel: question.bloomsLevel,
+         topic: question.topic,
+         points: question.points,
+       })),
+       tosRows: appState.tosRows.slice(0, 20),
+     },
    }),
  });
- if (!response.ok) throw new Error(`Chat server returned HTTP ${response.status}.`);
+ if (!response.ok) {
+   const payload = await response.json().catch(() => ({}));
+   throw new Error(payload?.error || `Chat server returned HTTP ${response.status}.`);
+ }
 
  if (response.headers.get('content-type')?.includes('text/event-stream')) {
    return readChatStream(response, (text) => {
@@ -97,8 +112,8 @@ async function requestGeminiReply(message, taskMode, systemInstruction, replyBub
    });
  }
 
- const payload = await response.json();
- const answer = payload.reply || payload.text || payload.message;
+ const payload = await response.json().catch(() => ({}));
+ const answer = payload?.reply || payload?.text || payload?.message;
  if (typeof answer !== 'string' || !answer.trim()) {
    throw new Error('The chat server response did not contain a reply.');
  }
@@ -109,6 +124,20 @@ const chatForm = document.getElementById('chatForm');
 const chatInput = document.getElementById('chatInput');
 const chatSubmit = document.getElementById('chatSubmit');
 const chatConnectionStatus = document.getElementById('chatConnectionStatus');
+
+fetch('/api/health')
+ .then(async (response) => {
+   if (!response.ok) throw new Error(`HTTP ${response.status}`);
+   return response.json();
+ })
+ .then((health) => {
+   chatConnectionStatus.textContent = health.aiConfigured
+     ? 'Live Gemini is ready. Your question bank context is included with chat requests.'
+     : 'Live Gemini is not configured. Local coaching is available; configure GEMINI_API_KEY on the server for AI replies.';
+ })
+ .catch(() => {
+   chatConnectionStatus.textContent = 'AI server is unreachable. Local coaching is available; start the ExamForge server for Gemini replies.';
+ });
 
 chatForm.addEventListener('submit', async (event) => {
  event.preventDefault();
@@ -135,7 +164,8 @@ chatForm.addEventListener('submit', async (event) => {
  } catch (error) {
    console.warn('Live AI chat is unavailable; using local coaching instead.', error);
    reply = buildLocalChatReply(message);
-   chatConnectionStatus.textContent = 'Local coaching mode: live Gemini responses need an ExamForge server.';
+   chatConnectionStatus.textContent =
+     `Live Gemini unavailable: ${error.message} Local coaching is being used; it is not an AI-generated reply.`;
  }
 
  replyBubble.textContent = reply;
@@ -143,6 +173,7 @@ chatForm.addEventListener('submit', async (event) => {
    { role: 'user', text: message },
    { role: 'model', text: reply },
  );
+ appState.chatHistory = appState.chatHistory.slice(-20);
  chatSubmit.disabled = false;
  chatInput.disabled = false;
  chatInput.focus();

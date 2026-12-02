@@ -263,6 +263,7 @@ document.getElementById('generateForm').addEventListener('submit', async (e) => 
     count: requestedCount,
   };
 
+  const generationStatus = document.getElementById('generationStatus');
   let generatedCount = 0;
   try {
     const res = await fetch('/api/ai/generate', {
@@ -270,67 +271,18 @@ document.getElementById('generateForm').addEventListener('submit', async (e) => 
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
-    if (!res.ok) throw new Error('Server offline');
-    const data = await res.json();
-    if (!Array.isArray(data.generated)) throw new Error('The generation server returned an invalid response.');
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data?.error || `AI server returned HTTP ${res.status}.`);
+    if (!Array.isArray(data?.generated)) throw new Error('The generation server returned an invalid response.');
     const generated = data.generated.slice(0, payload.count);
     if (!generated.length) throw new Error('The generation server returned no questions.');
     appState.staged = [...generated, ...appState.staged];
     generatedCount = generated.length;
-  } catch {
-    const sourceStatements = importedSourceText
-      .replace(/^Slide \d+:\s*/gm, '')
-      .split(/\n+/)
-      .flatMap((paragraph) => paragraph.match(/[^.!?]+[.!?]?/g) || [paragraph])
-      .map((statement) => statement.trim())
-      .filter((statement) => statement.length >= 20)
-      .slice(0, 100);
-    if (importedSourceText && !sourceStatements.length) {
-      sourceStatements.push(importedSourceText.slice(0, 320));
-    }
-    const localCount = sourceStatements.length
-      ? Math.min(payload.count, sourceStatements.length)
-      : payload.count;
-    for (let i = 0; i < localCount; i++) {
-      const qType = payload.questionTypes[0];
-      const sourceStatement = sourceStatements.length
-        ? sourceStatements[i % sourceStatements.length].slice(0, 320)
-        : '';
-      const sourceQuestion = qType === 'True or False'
-        ? `True or false: "${sourceStatement}"`
-        : qType === 'Essay'
-          ? `Explain the significance of this idea from the uploaded material: "${sourceStatement}"`
-          : qType === 'Identification'
-            ? `Identify the key idea described in this passage: "${sourceStatement}"`
-            : 'Which statement is supported by the uploaded material?';
-      appState.staged.unshift({
-        id: `q-${Date.now()}-${i}`,
-        type: qType,
-        stem: sourceStatement
-          ? `[${payload.bloomsTarget}] ${payload.topic}: ${sourceQuestion}`
-          : `[${payload.bloomsTarget}] ${payload.topic}: Assess concept #${i + 1} aligned with "${payload.learningObjectives.slice(0, 60)}".`,
-        options: qType === 'Multiple Choice'
-          ? sourceStatement
-            ? [sourceStatement, 'The material states the opposite.', 'The material does not discuss this idea.', 'The material replaces it with an unrelated claim.']
-            : ['Primary optimal invariant', 'Common misconception A', 'Boundary edge trap B', 'Unrelated asymptotic bound']
-          : qType === 'True or False' ? ['True', 'False'] : [],
-        correctAnswer: sourceStatement
-          ? qType === 'True or False' ? 'True' : sourceStatement
-          : qType === 'Multiple Choice' ? 'Primary optimal invariant' : qType === 'True or False' ? 'True' : 'Expected model response',
-        explanation: sourceStatement
-          ? 'This answer is based on text extracted from the uploaded source.'
-          : 'Generated directly from topic and learning objectives.',
-        difficulty: payload.difficulty,
-        bloomsLevel: payload.bloomsTarget,
-        topic: payload.topic,
-        points: qType === 'Essay' ? 10 : 2,
-        approved: false,
-      });
-    }
-    generatedCount = localCount;
-    showToast(importedSourceText
-      ? `AI server unavailable; created ${localCount} local demo question${localCount === 1 ? '' : 's'} from your document.`
-      : 'AI server unavailable; created local demo questions.', 'error');
+    generationStatus.textContent =
+      `Gemini generated ${generatedCount} question${generatedCount === 1 ? '' : 's'}. Review every answer before using them in an exam.`;
+  } catch (error) {
+    generationStatus.textContent = `Question generation failed: ${error.message}`;
+    showToast(generationStatus.textContent, 'error');
   } finally {
     generationBusy = false;
     btn.textContent = 'Generate Questions';

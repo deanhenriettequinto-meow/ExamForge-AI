@@ -75,7 +75,7 @@
                   />
                 </label>
                 <p id="sourceDocumentStatus" class="muted-sm" role="status" aria-live="polite">
-                  Use a text-based PDF or PowerPoint (.pptx; legacy .ppt is not supported). First use needs internet to load a reader. Your file stays in the browser; extracted text goes to the app only when you generate.
+                  Use a text-based PDF or PowerPoint (.pptx; legacy .ppt is not supported). First use needs internet to load a reader. Your file stays in the browser until you generate; then its extracted text is sent to Gemini through the ExamForge server. Do not upload sensitive or personally identifying information.
                 </p>
                 <details id="sourcePreview" class="source-preview hidden">
                   <summary>Preview extracted text</summary>
@@ -140,6 +140,9 @@
                 <button type="submit" class="btn-gradient full-width" id="generateSubmitBtn">
                   Generate Questions
                 </button>
+                <p id="generationStatus" class="muted-sm" role="status" aria-live="polite">
+                  AI generation requires the ExamForge server and a server-side Gemini API key.
+                </p>
               </form>
 
               <div class="card">
