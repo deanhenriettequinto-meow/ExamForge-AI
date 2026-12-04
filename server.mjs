@@ -24,10 +24,10 @@ const BLOOM_LEVELS = ['Remember', 'Understand', 'Apply', 'Analyze', 'Evaluate', 
 const QUESTION_TYPES = ['Multiple Choice', 'True or False', 'Identification', 'Essay'];
 const DIFFICULTIES = ['Easy', 'Medium', 'Hard'];
 const TASK_MODELS = {
-  'deep-reasoning': 'gemini-4-carbon',
-  'complex-interactive': 'gemini-4-neon',
-  general: 'gemini-3.6-flash',
-  fast: 'gemini-3.5-flash-lite',
+  'deep-reasoning': 'gemini-2.5-pro',
+  'complex-interactive': 'gemini-2.5-flash',
+  general: 'gemini-2.5-flash',
+  fast: 'gemini-2.5-flash-lite',
 };
 
 class HttpError extends Error {
@@ -335,7 +335,7 @@ async function handleGenerate(request, response) {
   ].join('\n\n');
   const text = await callGemini(
     apiKey,
-    'gemini-3.6-flash',
+    process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash',
     [{ role: 'user', parts: [{ text: prompt }] }],
     'You are an expert instructional designer creating rigorous, fair assessment items. Follow the requested format exactly.',
     {
@@ -397,7 +397,10 @@ async function handleRequest(request, response) {
     }
 
     if (pathname === '/api/health' && request.method === 'GET') {
-      sendJson(response, 200, { aiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()) });
+      sendJson(response, 200, {
+        aiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
+        model: process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash',
+      });
       return;
     }
     if (pathname === '/api/ai/chat' && request.method === 'POST') {

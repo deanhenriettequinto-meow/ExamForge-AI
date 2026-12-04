@@ -1,4 +1,4 @@
-// Question Generation (uses /api/ai/generate if server available, else local template synthesis)
+// Question Generation (uses /api/ai/generate if configured, else local template synthesis)
 const MAX_SOURCE_FILE_SIZE = 20 * 1024 * 1024;
 const MAX_SOURCE_TEXT_LENGTH = 12000;
 const MAX_DOCUMENT_SECTIONS = 100;
@@ -219,6 +219,70 @@ document.getElementById('sourceDocument').addEventListener('change', async (even
   }
 });
 
+function synthesizeLocalQuestions(payload) {
+  const topic = payload.topic || 'the selected topic';
+  const subject = payload.subject || 'the course';
+  const source = payload.learningObjectives || '';
+  const sourceHint = source
+    .replace(/Uploaded source material \([^)]+\):/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const context = sourceHint ? ` Based on the provided material: ${sourceHint.slice(0, 220)}${sourceHint.length > 220 ? '...' : ''}` : '';
+  const stems = {
+    'Multiple Choice': [
+      `Which statement best describes a key principle of ${topic}?`,
+      `Which action demonstrates ${payload.bloomsTarget.toLowerCase()} thinking about ${topic}?`,
+      `In ${subject}, which option is most consistent with ${topic}?`,
+    ],
+    'True or False': [
+      `The central principle of ${topic} can be applied consistently within ${subject}.`,
+      `Every statement about ${topic} should be accepted without checking the underlying conditions.`,
+      `${payload.bloomsTarget} thinking is relevant when analyzing examples of ${topic}.`,
+    ],
+    Identification: [
+      `Identify the primary concept demonstrated in the study of ${topic}.`,
+      `Name the key term that should be used when analyzing ${topic}.`,
+      `State the main principle that supports accurate reasoning about ${topic}.`,
+    ],
+    Essay: [
+      `Explain ${topic} and support your explanation with a relevant example.`,
+      `Analyze how ${topic} applies within ${subject}, including one limitation or exception.`,
+      `Compare two applications of ${topic} and justify which is most appropriate in a given scenario.`,
+    ],
+  };
+  const typeStems = stems[payload.questionTypes[0]] || stems.Identification;
+  const mcOptions = [
+    `Apply the stated principle of ${topic}`,
+    `Ignore the stated principle and rely on an unrelated rule`,
+    `Assume that all examples follow the same exception`,
+    `Reverse the conditions described by ${topic}`,
+  ];
+
+  return Array.from({ length: payload.count }, (_, index) => {
+    const stem = `${typeStems[index % typeStems.length]}${context}`;
+    const isMC = payload.questionTypes[0] === 'Multiple Choice';
+    const isTF = payload.questionTypes[0] === 'True or False';
+    const correctAnswer = isMC
+      ? mcOptions[0]
+      : isTF
+        ? 'True'
+        : `${topic} is the key concept or principle demonstrated by the material, with a factual explanation and a relevant example.`;
+    return {
+      id: `q-${window.crypto?.randomUUID?.() || `${Date.now()}-${index}-${Math.random().toString(36).slice(2)}`}`,
+      type: payload.questionTypes[0],
+      stem,
+      options: isMC ? [...mcOptions] : isTF ? ['True', 'False'] : [],
+      correctAnswer,
+      explanation: `Use the learning objective for ${topic} to verify the response and require direct evidence from the source material.`,
+      difficulty: payload.difficulty,
+      bloomsLevel: payload.bloomsTarget,
+      topic,
+      points: payload.questionTypes[0] === 'Essay' ? 10 : payload.questionTypes[0] === 'True or False' ? 1 : 2,
+      approved: false,
+    };
+  });
+}
+
 document.getElementById('generateForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = document.getElementById('generateSubmitBtn');
@@ -281,8 +345,12 @@ document.getElementById('generateForm').addEventListener('submit', async (e) => 
     generationStatus.textContent =
       `Gemini generated ${generatedCount} question${generatedCount === 1 ? '' : 's'}. Review every answer before using them in an exam.`;
   } catch (error) {
-    generationStatus.textContent = `Question generation failed: ${error.message}`;
-    showToast(generationStatus.textContent, 'error');
+    const generated = synthesizeLocalQuestions(payload);
+    appState.staged = [...generated, ...appState.staged];
+    generatedCount = generated.length;
+    generationStatus.textContent =
+      `Live Gemini was unavailable (${error.message}). Generated ${generatedCount} local template question${generatedCount === 1 ? '' : 's'} for review.`;
+    showToast('Live Gemini was unavailable; local draft questions were generated.', 'error');
   } finally {
     generationBusy = false;
     btn.textContent = 'Generate Questions';
